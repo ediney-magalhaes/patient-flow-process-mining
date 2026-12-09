@@ -283,6 +283,9 @@ def gold_events_cirurgias():
     # leitura da tabela silver_cirurgias — já traz ano_mes de lote (ADR-0018)
     df = spark.read.table("hospital_santa_rosa.silver_fluxo.silver_cirurgias")
 
+    # mantém só o procedimento principal
+    df = df.filter(F.col("SN_PRINCIPAL") == "SIM")
+
     # renomeia a coluna de sala cirúrgica
     df = df.withColumnRenamed("SALA_CIRURGIA", "location")
 
